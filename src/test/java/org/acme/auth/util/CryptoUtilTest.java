@@ -1,0 +1,29 @@
+package org.acme.auth.util;
+
+import io.quarkus.test.junit.QuarkusTest;
+import org.acme.StaticNames;
+import org.eclipse.microprofile.config.inject.ConfigProperty;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+@QuarkusTest
+public class CryptoUtilTest {
+
+    @ConfigProperty( name = StaticNames.COOKIE_ENCRYPTION_KEY_PROP_NAME )
+    String base64EncryptionKey;
+
+    @Test
+    public void testEncryptDecrypt( ) {
+        CryptoUtil cryptoUtil = new CryptoUtil( base64EncryptionKey );
+
+        String myValue = "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICI0MDdEVlpjVGhrMFNmeS15WTRhRGlGdkJ3VlM4WVhKNGFkLXhsQnlzZ2hzIn0.eyJleHAiOjE3NjU4NzExNTQsImlhdCI6MTc2NTg3MTA5NCwianRpIjoib25ydHJvOjdjNjMwY2ZiLWUxNzEtZTk3NS0yNmMxLTk1OTIyZWMzMDI1MSIsImlzcyI6Imh0dHA6Ly9leGFtcGxlLmNvbTo5MDgwL3JlYWxtcy9xdWFya3VzLWRldiIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiI5ZDhhNjhhZi1jM2U2LTQwNWUtODExYy03MDJlZWYyNzgxODEiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJxcHdkLWRldiIsInNpZCI6ImNjNmFiYzM0LTVkYjQtMjMzOC03M2UyLWY2MzFmNzVkZGE4MCIsImFjciI6IjEiLCJhbGxvd2VkLW9yaWdpbnMiOlsiZXhhbXBsZS5jb206ODA4MCJdLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsiZGVmYXVsdC1yb2xlcy1xdWFya3VzLWRldiIsIm9mZmxpbmVfYWNjZXNzIiwidW1hX2F1dGhvcml6YXRpb24iXX0sInJlc291cmNlX2FjY2VzcyI6eyJhY2NvdW50Ijp7InJvbGVzIjpbIm1hbmFnZS1hY2NvdW50IiwibWFuYWdlLWFjY291bnQtbGlua3MiLCJ2aWV3LXByb2ZpbGUiXX19LCJzY29wZSI6Im9wZW5pZCBlbWFpbCBwcm9maWxlIG1pY3JvcHJvZmlsZS1qd3QiLCJ1cG4iOiJhbGljZSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJuYW1lIjoiQWxpY2UgTGFtIiwiZ3JvdXBzIjpbImRlZmF1bHQtcm9sZXMtcXVhcmt1cy1kZXYiLCJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIl0sInByZWZlcnJlZF91c2VybmFtZSI6ImFsaWNlIiwiZ2l2ZW5fbmFtZSI6IkFsaWNlIiwiZmFtaWx5X25hbWUiOiJMYW0iLCJlbWFpbCI6ImFsaWNlQGV4YW1wbGUuY29tIn0.Ki8cFshOgrPa5Bm1uphmxRj-hgQn6OV18VH9V85GFcxQMIOv1wSjznifr3xe9QdVdiWO7nwxW2svBN9EBZkvDTVlt75DVGJq35y06r1-wHeFepPCWLxOXmXr1xujDHtFQ8BiljmYBSCbnoaXmW0nU3b8iXz2emI3FJUM1-HBaNfWbTBzMfeXMOVZsrL6lAz-XGdaB2PyYOVkedP7q-nPk_DQWZYDypVHxZMHUkiF5GfE3vaX13-GRuwbmZfvaVnU21_jjFfaWYdFeTk2fyfwRJ8psNTusC05nqqJZbJ6AqlLfMLDzNRyp_d2wlur3iWwjo6yksaYIQoOch0nPmYtpQ";
+
+        String encryptedVal = cryptoUtil.encrypt( myValue );
+        String decryptedVal = cryptoUtil.decrypt( encryptedVal );
+
+        assertEquals( myValue, decryptedVal );
+    }
+
+}
